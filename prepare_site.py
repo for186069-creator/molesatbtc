@@ -11,6 +11,8 @@ if len(pages) != 1:
 shutil.copytree(pages[0].parent, "public", dirs_exist_ok=True)
 p = Path("public/index.html")
 s = p.read_text(encoding="utf-8")
-s = s.replace("Planned fee structure: 3% for holder rewards, 1% for Etchy and 1% for Meteora, subject to confirmation at launch.", "Launch fee structure: 3% BTC rewards for holders, 1% for Etchy and 1% for Meteora.")
-s = s.replace("Rewards depend on trading activity and eligibility. No guaranteed returns. The mining mascot is a metaphor, not a claim of operating Bitcoin mining hardware.", "DIG DEEP. STACK SATS.")
+old = "Planned fee structure: 3% for holder rewards, 1% for Etchy and 1% for Meteora, subject to confirmation at launch."
+new = "<strong>THE MOLE MINES BITCOIN.</strong><br>Every trade carries a 5% fee:<br>3% — BTC rewards for holders.<br>1% — Etchy.<br>1% — Meteora."
+s = s.replace(old, new)
+s = s.replace("Rewards depend on trading activity and eligibility. No guaranteed returns. The mining mascot is a metaphor, not a claim of operating Bitcoin mining hardware.", "<strong>DIG DEEP. STACK SATS.</strong>")
 p.write_text(s, encoding="utf-8")
