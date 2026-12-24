@@ -1,0 +1,16 @@
+from pathlib import Path
+from zipfile import ZipFile
+import shutil
+import re
+
+with ZipFile("MOLESAT-Netlify.zip") as z:
+    z.extractall("extracted")
+pages = list(Path("extracted").rglob("index.html"))
+if len(pages) != 1:
+    raise RuntimeError("Expected exactly one index.html")
+shutil.copytree(pages[0].parent, "public", dirs_exist_ok=True)
+p = Path("public/index.html")
+s = p.read_text(encoding="utf-8")
+s = s.replace("Planned fee structure: 3% for holder rewards, 1% for Etchy and 1% for Meteora, subject to confirmation at launch.", "Launch fee structure: 3% BTC rewards for holders, 1% for Etchy and 1% for Meteora.")
+s = s.replace("Rewards depend on trading activity and eligibility. No guaranteed returns. The mining mascot is a metaphor, not a claim of operating Bitcoin mining hardware.", "DIG DEEP. STACK SATS.")
+p.write_text(s, encoding="utf-8")
