@@ -16,4 +16,6 @@ new = "<strong>THE MOLE MINES BITCOIN.</strong><br>Every trade carries a 5% fee:
 s = s.replace(old, new)
 s = s.replace("Rewards depend on trading activity and eligibility. No guaranteed returns. The mining mascot is a metaphor, not a claim of operating Bitcoin mining hardware.", "<strong>DIG DEEP. STACK SATS.</strong>")
 s = s.replace("The mole digs for Bitcoin. Hold $MOLESAT and take part in the planned trading-fee rewards.", "The mole digs for Bitcoin. Hold $MOLESAT. Stack sats.")
+s = s.replace("PRE-LAUNCH · ETCHY", "ETCHY").replace("Pre-launch concept. ", "")
+s = re.sub(r"(?i)pre[- ]launch", "", s)
 p.write_text(s, encoding="utf-8")
